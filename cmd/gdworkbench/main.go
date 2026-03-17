@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/lhsazevedo/gdbench/internal/cli"
+	"github.com/lhsazevedo/gdworkbench/internal/cli"
 )
 
 func main() {

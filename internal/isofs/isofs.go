@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lhsazevedo/gdbench/internal/cdrom"
-	"github.com/lhsazevedo/gdbench/internal/logger"
+	"github.com/lhsazevedo/gdworkbench/internal/cdrom"
+	"github.com/lhsazevedo/gdworkbench/internal/logger"
 )
 
 // pathTableRecord represents a single record in the ISO-9660 path table.

@@ -1,7 +1,7 @@
 .PHONY: build clean test install run help
 
 # Binary name
-BINARY_NAME=gdbench
+BINARY_NAME=gdworkbench
 
 # Build directory
 BUILD_DIR=.
@@ -15,7 +15,7 @@ GOGET=$(GOCMD) get
 GOMOD=$(GOCMD) mod
 
 # Main package path
-MAIN_PATH=./cmd/gdbench
+MAIN_PATH=./cmd/gdworkbench
 
 # Source package patterns (excludes ref/, examples/, tmp/, etc.)
 SRC_PKGS=./cmd/... ./internal/...

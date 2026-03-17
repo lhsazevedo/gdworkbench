@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lhsazevedo/gdbench/internal/logger"
+	"github.com/lhsazevedo/gdworkbench/internal/logger"
 )
 
 const (

@@ -1,4 +1,4 @@
-module github.com/lhsazevedo/gdbench
+module github.com/lhsazevedo/gdworkbench
 
 go 1.26.1
 

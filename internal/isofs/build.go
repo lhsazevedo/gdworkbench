@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lhsazevedo/gdbench/internal/gdrom"
+	"github.com/lhsazevedo/gdworkbench/internal/gdrom"
 )
 
 const (

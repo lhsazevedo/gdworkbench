@@ -5,8 +5,8 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/lhsazevedo/gdbench/internal/cdrom"
-	"github.com/lhsazevedo/gdbench/internal/gdrom"
+	"github.com/lhsazevedo/gdworkbench/internal/cdrom"
+	"github.com/lhsazevedo/gdworkbench/internal/gdrom"
 )
 
 // TrackReport holds the complete inspection output for a data track.

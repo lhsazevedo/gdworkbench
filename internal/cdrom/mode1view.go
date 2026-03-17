@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lhsazevedo/gdbench/internal/logger"
+	"github.com/lhsazevedo/gdworkbench/internal/logger"
 )
 
 // Mode 1 sector sync pattern (12 bytes)

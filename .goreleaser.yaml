@@ -1,13 +1,15 @@
 version: 2
 
+project_name: gdworkbench
+
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - id: gdbench
-    main: ./cmd/gdbench
-    binary: gdbench
+  - id: gdworkbench
+    main: ./cmd/gdworkbench
+    binary: gdworkbench
     env:
       - CGO_ENABLED=0
     goos:
@@ -21,7 +23,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-      - -s -w -X github.com/lhsazevedo/gdbench/internal/cli.Version={{.Version}}
+      - -s -w -X github.com/lhsazevedo/gdworkbench/internal/cli.Version={{.Version}}
 
 archives: 
   - name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"

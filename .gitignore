@@ -5,7 +5,7 @@ AGENTS.md
 /dist
 
 # Binary
-/gdbench
+/gdworkbench
 
 # Temp dirs
 /extracted

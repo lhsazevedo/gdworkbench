@@ -23,4 +23,4 @@ jobs:
         run: go test ./...
 
       - name: Build
-        run: go build ./cmd/gdbench
+        run: go build ./cmd/gdworkbench

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/lhsazevedo/gdbench/internal/isofs"
-	"github.com/lhsazevedo/gdbench/internal/logger"
+	"github.com/lhsazevedo/gdworkbench/internal/isofs"
+	"github.com/lhsazevedo/gdworkbench/internal/logger"
 	"github.com/urfave/cli/v3"
 )
 

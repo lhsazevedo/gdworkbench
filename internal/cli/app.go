@@ -1,7 +1,7 @@
 package cli
 
 import (
-	"github.com/lhsazevedo/gdbench/internal/cli/track"
+	"github.com/lhsazevedo/gdworkbench/internal/cli/track"
 	"github.com/urfave/cli/v3"
 )
 
@@ -45,7 +45,7 @@ Options:{{template "visibleFlagTemplate" .}}{{end}}
 	cli.CommandHelpTemplate = cli.SubcommandHelpTemplate
 
 	app := &cli.Command{
-		Name:  "gdbench",
+		Name:  "gdworkbench",
 		Usage: "Explore, extract, and rebuild Dreamcast GD-ROM images",
 		Authors: []any{
 			"lhsazevedo",
