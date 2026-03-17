@@ -6,6 +6,10 @@ CLI tool for inspecting, extracting and building Dreamcast GD-ROM images.
 
 Being used for the [Tokyo Bus Guide decompilation](https://github.com/lhsazevedo/tbg-decomp) project.
 
+## Download
+
+Pre-built binaries for Linux, macOS and Windows are available on the [releases page](https://github.com/lhsazevedo/gdworkbench/releases/latest).
+
 ### TODO
 
 - [ ] .gdi and .cue descriptor files
