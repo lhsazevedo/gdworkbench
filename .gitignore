@@ -1,0 +1,11 @@
+CHANGELOG.md
+AGENTS.md
+/ref
+/tmp
+/dist
+
+# Binary
+/gdbench
+
+# Temp dirs
+/extracted
