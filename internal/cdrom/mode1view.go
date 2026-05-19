@@ -23,21 +23,27 @@ type BlockReader interface {
 }
 
 type Mode1View struct {
-	file     *os.File
-	startFAD uint32
-	size     int64
+	file           *os.File
+	startFAD       uint32
+	size           int64
+	lbaToFadOffset int32
 }
 
 func CreateMode1View(file *os.File, startFAD uint32) (*Mode1View, error) {
+	return CreateMode1ViewWithLBAToFADOffset(file, startFAD, 150)
+}
+
+func CreateMode1ViewWithLBAToFADOffset(file *os.File, startFAD uint32, lbaToFadOffset int32) (*Mode1View, error) {
 	info, err := file.Stat()
 	if err != nil {
 		return nil, fmt.Errorf("failed to get file size: %w", err)
 	}
 
 	return &Mode1View{
-		file:     file,
-		startFAD: startFAD,
-		size:     info.Size(),
+		file:           file,
+		startFAD:       startFAD,
+		size:           info.Size(),
+		lbaToFadOffset: lbaToFadOffset,
 	}, nil
 }
 
@@ -80,6 +86,9 @@ func (v *Mode1View) ReadAt(p []byte, fad int32) (int, error) {
 		if !bytes.Equal(sync, mode1SyncBytes) {
 			return 0, fmt.Errorf("invalid sync bytes at sector %d: % X", curFad, sync)
 		}
+		if mode != 1 && mode != 2 {
+			return 0, fmt.Errorf("unsupported sector mode %d at sector %d", mode, curFad)
+		}
 		// // hexdump sector
 		// for j := 0; j < len(block)/16; j++ {
 		// 	for k := 0; k < 16; k++ {
@@ -103,7 +112,19 @@ func (v *Mode1View) ReadAt(p []byte, fad int32) (int, error) {
 		// 	fmt.Println()
 		// }
 
-		copy(p[i*2048:], block[16:2064])
+		switch mode {
+		case 1:
+			// Mode 1 user data starts at byte 16.
+			copy(p[i*2048:], block[16:2064])
+		case 2:
+			// Mode 2 XA Form 1 user data starts at byte 24:
+			// [16..23]=subheader (duplicated), [24..2071]=2048-byte payload.
+			subMode := block[18]
+			if subMode&0x20 != 0 {
+				return 0, fmt.Errorf("unsupported mode 2 form 2 sector at sector %d", curFad)
+			}
+			copy(p[i*2048:], block[24:2072])
+		}
 	}
 
 	return blocksNeeded * 2048, nil
@@ -111,5 +132,5 @@ func (v *Mode1View) ReadAt(p []byte, fad int32) (int, error) {
 
 // ReadAtLba reads data at an ISO9660 LBA (Logical Block Address).
 func (v *Mode1View) ReadAtLba(p []byte, lba int32) (int, error) {
-	return v.ReadAt(p, lba+150)
+	return v.ReadAt(p, lba+v.lbaToFadOffset)
 }

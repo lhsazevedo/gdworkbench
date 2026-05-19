@@ -35,6 +35,16 @@ func InspectCommand() *cli.Command {
 				Usage: "Set log level for developer logs (off, error, warn, info, debug, trace)",
 				Value: "off",
 			},
+			&cli.IntFlag{
+				Name:  "base-fad",
+				Usage: "FAD where ISO system area sector 0 is located in this track file",
+				Value: gdrom.HighDensityDataStartFAD,
+			},
+			&cli.IntFlag{
+				Name:  "lba-to-fad-offset",
+				Usage: "LBA to FAD conversion offset used when resolving ISO structures (default 150)",
+				Value: gdrom.LeadInSectors,
+			},
 		},
 		Action: inspectAction,
 	}
@@ -56,14 +66,16 @@ func inspectAction(ctx context.Context, cmd *cli.Command) error {
 	logLevel := parseLogLevel(cmd.String("log-level"))
 	logger.Set(logger.New(false, logLevel))
 
-	// Create a Mode 1 view starting at the first data sector of the
-	// high-density track (FAD 45150, after the 150-sector lead-in).
-	mode1View, err := cdrom.CreateMode1View(trackFile, uint32(gdrom.HighDensityDataStartFAD))
+	baseFAD := int32(cmd.Int("base-fad"))
+	lbaToFadOffset := int32(cmd.Int("lba-to-fad-offset"))
+
+	// Create a Mode 1 view with a configurable LBA->FAD mapping.
+	mode1View, err := cdrom.CreateMode1ViewWithLBAToFADOffset(trackFile, uint32(baseFAD), lbaToFadOffset)
 	if err != nil {
 		return cli.Exit(fmt.Sprintf("failed to create mode 1 view: %v", err), 1)
 	}
 
-	report, err := isofs.Inspect(mode1View, gdrom.HighDensityDataStartFAD)
+	report, err := isofs.Inspect(mode1View, baseFAD)
 	if err != nil {
 		return cli.Exit(fmt.Sprintf("failed to inspect track: %v", err), 1)
 	}

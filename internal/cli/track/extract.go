@@ -41,6 +41,16 @@ func ExtractCommand() *cli.Command {
 				Value:  "off",
 				Hidden: true,
 			},
+			&cli.IntFlag{
+				Name:  "base-fad",
+				Usage: "FAD where ISO system area sector 0 is located in this track file",
+				Value: gdrom.HighDensityDataStartFAD,
+			},
+			&cli.IntFlag{
+				Name:  "lba-to-fad-offset",
+				Usage: "LBA to FAD conversion offset used when resolving ISO extents (default 150)",
+				Value: gdrom.LeadInSectors,
+			},
 		},
 		Action: extractAction,
 	}
@@ -68,10 +78,14 @@ func extractAction(ctx context.Context, cmd *cli.Command) error {
 	}
 	defer trackFile.Close()
 
-	// Create a Mode 1 view starting at the first data sector of the
-	// high-density track (FAD 45150, after the 150-sector lead-in).
+	baseFAD := int32(cmd.Int("base-fad"))
+	lbaToFadOffset := int32(cmd.Int("lba-to-fad-offset"))
+
+	// Create a Mode 1 view with a configurable LBA->FAD mapping.
+	// This allows extracting non-standard dumps where ISO LBAs are still GD-like
+	// but sectors were written at a different absolute FAD.
 	// TODO: This assumes mode 1
-	mode1View, err := cdrom.CreateMode1View(trackFile, uint32(gdrom.HighDensityDataStartFAD))
+	mode1View, err := cdrom.CreateMode1ViewWithLBAToFADOffset(trackFile, uint32(baseFAD), lbaToFadOffset)
 	if err != nil {
 		return cli.Exit(fmt.Sprintf("failed to create mode 1 view: %v", err), 1)
 	}
@@ -82,8 +96,8 @@ func extractAction(ctx context.Context, cmd *cli.Command) error {
 	// Configure the package logger
 	logger.Set(logger.New(cmd.Bool("verbose"), logLevel))
 
-	// Extract the ISO9660 filesystem starting at the first data sector FAD.
-	err = isofs.Extract(mode1View, cmd.String("output"), gdrom.HighDensityDataStartFAD)
+	// Extract the ISO9660 filesystem starting at the requested system-area FAD.
+	err = isofs.Extract(mode1View, cmd.String("output"), baseFAD)
 	if err != nil {
 		return cli.Exit(fmt.Sprintf("failed to extract ISOFS: %v", err), 1)
 	}
